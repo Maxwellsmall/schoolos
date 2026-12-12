@@ -20,7 +20,6 @@ export type ErrorResponseDto = {
 };
 
 export type LoginDto = {
-    role: 'root_admin' | 'school_admin' | 'teacher' | 'parent' | 'student';
     email: string;
     password: string;
 };

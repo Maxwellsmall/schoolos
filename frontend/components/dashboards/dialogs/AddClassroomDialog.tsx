@@ -129,7 +129,9 @@ export default function AddClassroomDialog() {
     });
 
     if (res.data) {
+      toast.success("Class created");
       addClass(res.data);
+      setOpenCreateClassRoomModal(false);
     } else {
       toast.error("Unable to create class", { description: res.error.message });
     }
@@ -215,7 +217,7 @@ export default function AddClassroomDialog() {
                 }
               >
                 <SelectTrigger>
-                  <SelectValue />
+                  <SelectValue placeholder="Appoint a teacher" />
                 </SelectTrigger>
                 <SelectContent>
                   {teachers.map((t) => (
@@ -235,7 +237,7 @@ export default function AddClassroomDialog() {
                 onChange={(event) =>
                   setInputData((prev) => ({
                     ...prev,
-                    classCapacity: event.target.valueAsNumber || 0,
+                    classCapacity: Number(event.target.value),
                   }))
                 }
               />
@@ -257,18 +259,18 @@ export default function AddClassroomDialog() {
           <DialogFooter>
             <DialogClose
               render={
-                <Button
-                  type="button"
-                  variant={"outline"}
-                  disabled={isSubmitting}
-                  onClick={handleSubmit}
-                >
-                  {isSubmitting && <Loader />}
+                <Button type="button" variant={"outline"}>
                   Cancel
                 </Button>
               }
             />
-            <Button type="submit">Add Term</Button>
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              onClick={handleSubmit}
+            >
+              {isSubmitting && <Loader className="animate-spin" />}Add Class
+            </Button>
           </DialogFooter>
         </DialogContent>
       </form>

@@ -10,6 +10,9 @@ import {
   ChevronDown,
   Search,
   LoaderCircle,
+  CheckCircle,
+  Trash,
+  Edit,
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { useDialogContext } from "@/contexts/DialogProvider";
@@ -17,9 +20,16 @@ import { useClassStore } from "@/stores/classes.store";
 import { useEffect, useState } from "react";
 import * as api from "@/lib/api";
 import { toast } from "sonner";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Classes() {
-  const { setOpenCreateClassRoomModal } = useDialogContext();
+  const { setOpenCreateClassRoomModal, setOpenEditClassRoomModal } =
+    useDialogContext();
   const { classes, setClasses } = useClassStore();
   const [isLoading, setIsLoading] = useState(true);
 
@@ -158,9 +168,24 @@ export default function Classes() {
                 </div>
 
                 <div className="col-span-2 flex justify-end">
-                  <button className="w-8 h-8 rounded-md hover:bg-zinc-100 flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer">
-                    <Ellipsis className="w-4 h-4" />
-                  </button>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger>
+                      <button className="w-8 h-8 rounded-md hover:bg-zinc-100 flex items-center justify-center text-zinc-500 hover:text-zinc-900 transition-colors cursor-pointer">
+                        <Ellipsis className="w-4 h-4" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className={"w-fit"}>
+                      <DropdownMenuItem
+                        onClick={() => setOpenEditClassRoomModal(class_.id)}
+                      >
+                        <Edit /> Edit Class Details
+                      </DropdownMenuItem>
+
+                      <DropdownMenuItem variant="destructive">
+                        <Trash /> Delete Class
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </div>
             ))
