@@ -34,7 +34,6 @@ function AuthPage() {
   const [loginFormData, setLoginFormData] = useState<api.LoginDto>({
     email: "",
     password: "",
-    role: "school_admin",
   });
 
   const [submitting, setSubmitting] = useState(false);
